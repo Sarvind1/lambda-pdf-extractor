@@ -1,0 +1,23 @@
+# Core dependencies for document processing (NO AWS Textract needed!)
+# These work locally and in Lambda without IAM setup
+
+# PDF processing
+PyPDF2>=3.0.0
+
+# Image processing
+Pillow>=10.0.0
+
+# OCR - Tesseract wrapper
+pytesseract>=0.3.10
+
+# Barcode detection
+pyzbar>=0.1.9
+
+# PDF to image conversion (for multi-page PDFs)
+PyMuPDF>=1.23.8  # Also known as fitz
+
+# Note: Tesseract must be installed on the system
+# - macOS: brew install tesseract
+# - Ubuntu/Debian: apt-get install tesseract-ocr
+# - Windows: https://github.com/UB-Mannheim/tesseract/wiki
+# - Lambda: Include in Lambda layer with tesseract binary
