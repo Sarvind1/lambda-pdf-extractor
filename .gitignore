@@ -1,4 +1,4 @@
-# Dependencies & Virtual Environments
+# Python & Virtual Environments
 .venv/
 venv/
 env/
@@ -9,6 +9,12 @@ __pycache__/
 dist/
 build/
 *.egg
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.env
 
 # AWS Lambda Layers & Dependencies
 lambda_layers/**/*.zip
@@ -27,7 +33,7 @@ lambda_layers/**/*.ttf
 spare_layer/**/*.ttf
 spare_layer/**/fonts/
 
-# Test Images & Large Files
+# Test & Sample Images
 image.png
 *.png
 *.jpg
@@ -35,12 +41,6 @@ image.png
 test_images/
 test_pdfs/
 sample_files/
-
-# Environment & Configuration
-.env
-.env.local
-.env.*.local
-*.env
 
 # IDE & Editor
 .vscode/
@@ -51,7 +51,7 @@ sample_files/
 .DS_Store
 Thumbs.db
 
-# Python Testing
+# Python Testing & Coverage
 .pytest_cache/
 .coverage
 htmlcov/
@@ -77,17 +77,12 @@ package-lock.json
 .npm
 .eslintcache
 
-# Build artifacts
+# Build & Distribution
 .next/
 out/
-dist/
 *.tsbuildinfo
 
 # Misc
 .cache
-*.swp
-.idea/
 *.orig
-# Embedded third-party repos (cloned reference projects)
-lambda_layers/aws-lambda-tesseract-layer/
-lambda_layers/barcode-qr-decoder-lambda/
+.claude/settings.local.json

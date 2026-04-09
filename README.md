@@ -1,18 +1,18 @@
-# Lambda PDF Extractor
+# Lambda Document Extractor
 
-Extract text, barcodes, and specific patterns from PDFs and images using AWS Lambda with Textract OCR and open-source alternatives.
+Extract text, barcodes, and custom patterns from PDFs and images using AWS Lambda with Textract OCR and open-source alternatives.
 
 ## Overview
 
 This solution processes scanned PDFs, images (JPG, PNG), and documents to extract text, barcodes, QR codes, and custom patterns (like INBSHIP# and Batch#). Deploy as a serverless AWS Lambda function accessible via API Gateway or S3 triggers.
 
-### Key Features
+## Key Features
 
 - **Multi-format support** - PDFs, JPG, PNG with automatic format detection
-- **Multiple OCR engines** - AWS Textract (high accuracy) or Tesseract (open-source, no AWS costs)
+- **Multiple OCR engines** - AWS Textract (high accuracy) or Tesseract (open-source, no per-page costs)
 - **Barcode/QR detection** - Extract codes from images using pyzbar
-- **Custom pattern extraction** - Configurable regex for your specific data
-- **Page-by-page results** - Process multi-page documents and return per-page data
+- **Custom pattern extraction** - Configurable regex for your specific data patterns
+- **Page-by-page processing** - Handle multi-page documents with per-page results
 - **Local testing** - Test handlers locally before AWS deployment
 - **Serverless** - Auto-scaling, no infrastructure management
 - **Cost-effective** - ~$0.005 per 3-page PDF with Textract
@@ -30,13 +30,14 @@ Input (HTTP/S3) → Lambda Function → OCR/Barcode Detection → JSON Response
 - **`lambda_handler.py`** - Basic Textract-based handler
 - **`lambda_handler_enhanced.py`** - Enhanced multi-format support
 - **`lambda_handler_no_textract.py`** - Open-source alternative (Tesseract + pyzbar)
-- **`lambda_layers/`** - Pre-built layers for Tesseract, Pillow, pyzbar
 - **`test_local.py`** - Local testing script
-- **Documentation** - Deployment, cost analysis, pattern guides
+- **Lambda layers** - Pre-built dependencies (Tesseract, Pillow, pyzbar)
+- **Documentation** - Setup, cost analysis, pattern guides
 
 ## Quick Start
 
 ### Prerequisites
+
 - AWS Account with Lambda, Textract, and API Gateway access
 - Python 3.11+
 - AWS CLI configured
@@ -44,7 +45,7 @@ Input (HTTP/S3) → Lambda Function → OCR/Barcode Detection → JSON Response
 ### Option 1: Deploy with AWS Textract (Recommended)
 
 ```bash
-# 1. Create Lambda function
+# Create Lambda function
 aws lambda create-function \
   --function-name pdf-text-extractor \
   --runtime python3.11 \
@@ -54,13 +55,13 @@ aws lambda create-function \
   --timeout 300 \
   --memory-size 1024
 
-# 2. Test locally
+# Test locally
 python test_local.py sample.pdf
 ```
 
 ### Option 2: Deploy with Open-Source Tesseract
 
-Use `lambda_handler_no_textract.py` and the Tesseract layers. See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for full setup.
+Use `lambda_handler_no_textract.py` and pre-built Tesseract layers. See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for details.
 
 ## Usage Example
 
@@ -139,15 +140,15 @@ See [PATTERN_GUIDE.md](./PATTERN_GUIDE.md) for detailed customization.
 
 ## Cost Analysis
 
-**Per PDF (avg 3 pages)**:
+**Per PDF (average 3 pages)**:
 - Textract: $0.0045 (3 pages × $0.0015)
 - Lambda: $0.000033
 - API Gateway: ~$0
 - **Total: ~$0.0048**
 
-**Monthly at 10K PDFs**: ~$48
+**At 10K PDFs/month**: ~$48
 
-See [COST_GUIDE.md](./COST_GUIDE.md) for full analysis and optimization strategies.
+See [COST_GUIDE.md](./COST_GUIDE.md) for optimization strategies.
 
 ## Documentation
 
@@ -200,13 +201,6 @@ python test_local.py
 ## License
 
 Provided as-is for educational and commercial use.
-
-## Support
-
-- Check [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for setup help
-- Review [PATTERN_GUIDE.md](./PATTERN_GUIDE.md) for pattern matching
-- See [COST_GUIDE.md](./COST_GUIDE.md) for cost optimization
-- Enable debug logging: `CloudWatch Logs → /aws/lambda/YOUR-FUNCTION`
 
 ---
 
